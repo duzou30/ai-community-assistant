@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>井大AI兴趣社群运营助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f7fb;color:#16233a}
+header{background:linear-gradient(120deg,#0052d9,#00a4ff);color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:30px}header p{margin:0;opacity:.92}
+main{max-width:960px;margin:24px auto;padding:0 16px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,40,90,.07)}
+.num{font-size:32px;font-weight:700;color:#0052d9}.label{color:#5b6b82;margin-top:4px}
+h2{font-size:19px;margin:0 0 12px}
+textarea,input{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:10px;font-size:15px}
+button{background:#0052d9;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;cursor:pointer;margin-top:12px}
+button:hover{background:#003cab}
+.out{background:#f7faff;border:1px solid #dbe7f7;border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.7;margin-top:14px;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+li{line-height:1.9}footer{text-align:center;color:#7a8799;padding:20px;font-size:13px}
+</style></head><body>
+<header><h1>井大AI兴趣社群运营助手</h1><p>让AI从「会聊天」变成「能干活」——为校园社群运营而生</p></header>
+<main>
+<div class="stats">
+<div class="card"><div class="num">113</div><div class="label">社群成员</div></div>
+<div class="card"><div class="num">5+</div><div class="label">每周有效发言</div></div>
+<div class="card"><div class="num">3</div><div class="label">核心功能</div></div>
+<div class="card"><div class="num">1</div><div class="label">真实运营场景</div></div>
+</div>
+<div class="card"><h2>① 高频问题汇总</h2>
+<p>把群聊里的问题粘贴进来（每行一个），自动归类统计，运营者一眼看清大家最关心什么。</p>
+<textarea id="qs" rows="6" placeholder="例如：&#10;WorkBuddy怎么安装&#10;AI怎么做PPT&#10;WorkBuddy积分怎么领&#10;AI怎么做PPT"></textarea>
+<button onclick="analyze()">生成汇总</button><div class="out" id="out1"></div></div>
+<br>
+<div class="grid">
+<div class="card"><h2>② 每周打卡内容生成</h2>
+<input id="topic" placeholder="本周主题，例如：用AI做一份课程PPT">
+<button onclick="gen()">生成打卡文案</button><div class="out" id="out2"></div></div>
+<div class="card"><h2>③ 运营周报生成</h2>
+<input id="acts" placeholder="本周活动，例如：周三分享会、周五答疑">
+<button onclick="report()">生成周报</button><div class="out" id="out3"></div></div>
+</div>
+<br>
+<div class="card"><h2>作品理念</h2>
+<p style="line-height:1.9">我在井冈山大学运营一个113人的AI兴趣社群，平时靠人工发通知、整理问题、统计参与，费时又容易漏。这个助手解决社群运营的三个真实痛点：高频问题自动汇总、每周学习打卡内容生成、运营周报一键生成。作品不追求大而全，只解决校园社群运营这一个真实场景，先在我的社群里跑通，再推广给其他学生社团——让每个普通学生社团，都能用上AI运营。</p>
+<ul><li>真实场景：113人AI兴趣社群日常运营</li><li>真实用户：社群运营者与成员</li><li>可推广：任何学生社团都能复用</li></ul></div>
+</main>
+<footer>井冈山大学 · 万宇轩 · 腾讯云AI校园大使专班作品（演示数据已标注）</footer>
+<script>
+function show(id,t){var e=document.getElementById(id);e.style.display='block';e.textContent=t}
+function analyze(){var lines=document.getElementById('qs').value.split('\n').map(s=>s.trim()).filter(Boolean);
+if(!lines.length){show('out1','先粘贴几个群里的问题再试。');return}
+var m={};lines.forEach(q=>m[q]=(m[q]||0)+1);
+var sorted=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+show('out1','共收到 '+lines.length+' 个问题，去重后 '+sorted.length+' 类。\n\n高频排行：\n'+sorted.map((x,i)=>(i+1)+'. '+x[0]+'（'+x[1]+'次）').join('\n')+'\n\n建议：排名第一的问题做成本周分享主题，统一答疑。')}
+function gen(){var t=document.getElementById('topic').value.trim()||'用AI完成一个小任务';
+show('out2','【本周AI打卡】'+t+'\n\n任务：跟着教程动手做一遍，把成果截图发到群里。\n打卡格式：姓名＋成果截图＋一句话心得。\n完成打卡的同学，本周分享会优先提问。冲！')}
+function report(){var a=document.getElementById('acts').value.trim()||'本周常规运营';
+show('out3','【AI兴趣社群周报】\n成员：113人\n本周活动：'+a+'\n有效发言：5条以上\n下周计划：继续每周打卡＋一次线下分享，欢迎新同学加入。')}
+</script></body></html>
